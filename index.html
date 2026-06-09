@@ -169,6 +169,12 @@
             box-shadow: 0 10px 30px -10px rgba(234, 179, 8, 0.3);
             border-color: rgba(234, 179, 8, 0.4);
         }
+        @media (max-width: 768px) {
+            .card-hover:hover {
+                transform: none;
+                box-shadow: none;
+            }
+        }
 
         /* FAQ Accordion */
         details > summary {
@@ -180,6 +186,7 @@
 
         .scrollbar-hide {
             -ms-overflow-style: none;
+            scrollbar-width: none;
         }
         .scrollbar-hide::-webkit-scrollbar {
             display: none;
@@ -283,7 +290,14 @@
             background: rgba(255, 255, 255, 0.06);
             border: 1px solid rgba(255, 255, 255, 0.1);
             height: min(78vh, 760px);
-            overflow-y: auto;
+            overflow: hidden;
+        }
+        .template-preview-browser > iframe {
+            display: block;
+            width: 100%;
+            height: 100%;
+            min-height: 0;
+            border: 0;
         }
         .template-preview-browser::-webkit-scrollbar {
             width: 8px;
@@ -482,6 +496,18 @@
         }
 
         @media (max-width: 640px) {
+            #template-modal {
+                align-items: stretch;
+                padding: 0;
+            }
+            #template-modal > .glass-panel {
+                height: 100dvh;
+                max-height: 100dvh;
+                border-radius: 0;
+                display: flex;
+                flex-direction: column;
+                overscroll-behavior: contain;
+            }
             #templates {
                 padding-top: 4rem;
                 padding-bottom: 4rem;
@@ -495,18 +521,25 @@
                 line-height: 1.55rem;
             }
             #template-container {
-                gap: 1.25rem;
+                gap: 1rem;
             }
             .template-preview-browser {
-                height: min(78vh, 620px);
-                border-radius: 1rem;
+                height: 55dvh;
+                min-height: 280px;
+                border-radius: 0.5rem;
+            }
+            .template-preview-browser > iframe {
+                border-radius: 0.5rem !important;
             }
             .template-preview-site {
-                min-height: 540px;
-                font-size: 0.82rem;
+                min-height: 420px;
+                font-size: 0.78rem;
             }
             .template-preview-section {
                 scroll-margin-top: 56px;
+            }
+            #modal-features li {
+                font-size: 0.8rem;
             }
         }
 
@@ -540,7 +573,7 @@
                 <!-- Logo -->
                 <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer">
                     <div class="w-8 h-8 rounded bg-gradient-to-br from-gold-400 to-gold-700 flex items-center justify-center text-dark-900 font-bold font-serif text-lg">S</div>
-                    <span class="font-serif text-xl font-bold tracking-wider text-white">SHIHAD<span class="text-gold-500">_</span></span>
+                    <span class="font-serif text-xl font-bold tracking-wider text-white">SHIHAD<span class="text-gold-500">_PROJECT</span></span>
                 </div>
 
                 <!-- Desktop Menu -->
@@ -551,7 +584,7 @@
                     <a href="#pricing" class="text-sm text-gray-300 hover:text-gold-400 transition-colors">Harga</a>
                     <a href="#order-data" class="text-sm text-gray-300 hover:text-gold-400 transition-colors">Isi Data</a>
                     <a href="#testimonials" class="text-sm text-gray-300 hover:text-gold-400 transition-colors">Testimoni</a>
-                    <a href="https://wa.me/6283869166047?text=Halo%20SHIHAD_Project,%20saya%20ingin%20konsultasi%20undangan%20digital" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-full bg-gradient-to-r from-gold-500 to-gold-700 text-dark-900 font-semibold text-sm hover:shadow-[0_0_15px_rgba(234,179,8,0.4)] transition-all transform hover:-translate-y-0.5">
+                    <a href="https://wa.me/6283130200846?text=Halo%20SHIHAD_Project,%20saya%20ingin%20konsultasi%20undangan%20digital" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-full bg-gradient-to-r from-gold-500 to-gold-700 text-dark-900 font-semibold text-sm hover:shadow-[0_0_15px_rgba(234,179,8,0.4)] transition-all transform hover:-translate-y-0.5">
                         Konsultasi
                     </a>
                 </div>
@@ -754,12 +787,12 @@
             </div>
 
             <!-- CSS Grid for Templates -->
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="template-container">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8" id="template-container">
                 <!-- Templates will be rendered via JavaScript for clean code structure and easy editing -->
             </div>
             
             <div class="mt-12 text-center reveal">
-                <a href="https://wa.me/6283869166047?text=Halo%20SHIHAD_Project,%20saya%20ingin%20konsultasi%20custom%20desain" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-gold-500/50 text-gold-400 hover:bg-gold-500 hover:text-dark-900 transition-all font-medium">
+                <a href="https://wa.me/6283130200846?text=Halo%20SHIHAD_Project,%20saya%20ingin%20konsultasi%20custom%20desain" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-gold-500/50 text-gold-400 hover:bg-gold-500 hover:text-dark-900 transition-all font-medium">
                     Konsultasi Custom Desain <i class="fas fa-arrow-right"></i>
                 </a>
             </div>
@@ -881,7 +914,7 @@
                         <p class="text-sm text-white font-semibold">Tidak perlu lengkap semua</p>
                         <p class="text-xs text-gray-300 mt-2 leading-relaxed">Cukup isi kolom bertanda wajib. Admin akan bantu melengkapi sisanya setelah data awal masuk.</p>
                     </div>
-                    <a href="https://wa.me/6283869166047?text=Halo%20SHIHAD_Project,%20saya%20butuh%20dibantu%20isi%20data%20undangan" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#25D366] px-4 py-3 text-sm font-bold text-white hover:brightness-110 transition">
+                    <a href="https://wa.me/6283130200846?text=Halo%20SHIHAD_Project,%20saya%20butuh%20dibantu%20isi%20data%20undangan" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#25D366] px-4 py-3 text-sm font-bold text-white hover:brightness-110 transition">
                         Dibantu Isi via WhatsApp <i class="fab fa-whatsapp"></i>
                     </a>
                 </aside>
@@ -1058,9 +1091,9 @@
             </div>
 
             <!-- CSS Snap Scroll Container for Modern Slider effect -->
-            <div class="flex overflow-x-auto gap-6 pb-8 snap-x snap-mandatory scrollbar-hide reveal">
+            <div class="flex overflow-x-auto gap-4 sm:gap-6 pb-8 px-4 sm:px-0 -mx-4 sm:mx-0 snap-x snap-mandatory scroll-smooth scrollbar-hide reveal" style="-webkit-overflow-scrolling: touch;">
                 <!-- Card 1 -->
-                <div class="snap-center shrink-0 w-80 md:w-96 glass-panel rounded-2xl p-6 relative">
+                <div class="snap-center shrink-0 w-[85vw] max-w-sm sm:w-80 md:w-96 glass-panel rounded-2xl p-6 relative">
                     <i class="fas fa-quote-right absolute top-6 right-6 text-4xl text-white/5"></i>
                     <div class="flex items-center gap-4 mb-4">
                         <img src="https://placehold.co/100x100/262626/D4AF37?text=A" alt="Client" class="w-12 h-12 rounded-full object-cover">
@@ -1075,12 +1108,12 @@
                 </div>
                 
                 <!-- Card 2 -->
-                <div class="snap-center shrink-0 w-80 md:w-96 glass-panel rounded-2xl p-6 relative">
+                <div class="snap-center shrink-0 w-[85vw] max-w-sm sm:w-80 md:w-96 glass-panel rounded-2xl p-6 relative">
                     <i class="fas fa-quote-right absolute top-6 right-6 text-4xl text-white/5"></i>
                     <div class="flex items-center gap-4 mb-4">
                         <img src="https://placehold.co/100x100/262626/D4AF37?text=B" alt="Client" class="w-12 h-12 rounded-full object-cover">
                         <div>
-                            <h5 class="font-bold">sihad & Siska</h5>
+                            <h5 class="font-bold">ilham & Siska</h5>
                             <div class="text-gold-400 text-xs flex gap-1">
                                 <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
                             </div>
@@ -1090,12 +1123,12 @@
                 </div>
 
                 <!-- Card 3 -->
-                <div class="snap-center shrink-0 w-80 md:w-96 glass-panel rounded-2xl p-6 relative">
+                <div class="snap-center shrink-0 w-[85vw] max-w-sm sm:w-80 md:w-96 glass-panel rounded-2xl p-6 relative">
                     <i class="fas fa-quote-right absolute top-6 right-6 text-4xl text-white/5"></i>
                     <div class="flex items-center gap-4 mb-4">
                         <img src="https://placehold.co/100x100/262626/D4AF37?text=C" alt="Client" class="w-12 h-12 rounded-full object-cover">
                         <div>
-                            <h5 class="font-bold">sihad & Dimas</h5>
+                            <h5 class="font-bold">Rani & Dimas</h5>
                             <div class="text-gold-400 text-xs flex gap-1">
                                 <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
                             </div>
@@ -1235,31 +1268,31 @@
     </footer>
 
     <!-- Template Preview Modal -->
-    <div id="template-modal" class="fixed inset-0 z-[80] hidden items-center justify-center px-4 py-8 bg-black/80 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-        <div class="glass-panel relative w-full max-w-6xl max-h-[92vh] rounded-2xl overflow-y-auto">
-            <button id="modal-close" type="button" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-black/50 hover:bg-black/70 flex items-center justify-center text-white transition-colors" aria-label="Tutup preview" title="Tutup preview">
-                <i class="fas fa-times"></i>
+    <div id="template-modal" class="fixed inset-0 z-[80] hidden items-center justify-center px-4 py-4 sm:py-8 bg-black/80 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="glass-panel relative w-full max-w-6xl max-h-[95vh] sm:max-h-[92vh] rounded-xl sm:rounded-2xl overflow-y-auto">
+            <button id="modal-close" type="button" class="absolute top-3 right-3 sm:top-4 sm:right-4 z-10 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-black/50 hover:bg-black/70 flex items-center justify-center text-white transition-colors" aria-label="Tutup preview" title="Tutup preview">
+                <i class="fas fa-times text-sm"></i>
             </button>
-            <div class="grid grid-cols-1 lg:grid-cols-[1.25fr_0.75fr]">
-                <div class="bg-dark-800 p-4 sm:p-6 lg:p-8">
-                    <div id="modal-website-preview" class="template-preview-browser rounded-2xl"></div>
+            <div class="grid grid-cols-1 lg:grid-cols-[1.25fr_0.75fr] gap-0">
+                <div class="bg-dark-800 p-3 sm:p-4 md:p-6 lg:p-8 pt-12 sm:pt-4 md:pt-6 lg:pt-8">
+                    <div id="modal-website-preview" class="template-preview-browser rounded-lg sm:rounded-2xl"></div>
                 </div>
-                <div class="p-8 md:p-10 flex flex-col justify-center">
-                    <span id="modal-badge" class="w-fit mb-4 rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider"></span>
-                    <h3 id="modal-title" class="font-serif text-3xl md:text-4xl font-bold mb-4"></h3>
-                    <p id="modal-desc" class="text-gray-300 leading-relaxed mb-6"></p>
-                    <div class="mb-6 rounded-2xl border border-white/10 bg-white/5 p-4">
-                        <p class="text-xs uppercase tracking-[0.25em] text-gold-500 mb-2">Contoh Website</p>
-                        <p id="modal-style-note" class="text-sm text-gray-300 leading-relaxed"></p>
+                <div class="p-4 sm:p-6 lg:p-8 flex flex-col justify-center border-t sm:border-t-0 sm:border-l border-white/10">
+                    <span id="modal-badge" class="w-fit mb-3 rounded-full px-2 sm:px-3 py-1 text-xs font-bold uppercase tracking-wider"></span>
+                    <h3 id="modal-title" class="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold mb-3 leading-tight"></h3>
+                    <p id="modal-desc" class="text-sm sm:text-base text-gray-300 leading-relaxed mb-4"></p>
+                    <div class="mb-4 sm:mb-6 rounded-lg sm:rounded-2xl border border-white/10 bg-white/5 p-3 sm:p-4">
+                        <p class="text-xs uppercase tracking-[0.25em] text-gold-500 mb-1 sm:mb-2">Contoh Website</p>
+                        <p id="modal-style-note" class="text-xs sm:text-sm text-gray-300 leading-relaxed"></p>
                     </div>
-                    <h4 class="font-semibold mb-3">Fitur di Template Ini</h4>
-                    <ul id="modal-features" class="space-y-3 text-sm text-gray-300 mb-8"></ul>
-                    <div class="grid gap-3 sm:grid-cols-2">
-                        <a id="modal-demo" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/5 px-6 py-3 font-bold text-white hover:bg-white/10 transition-colors">
-                            Demo Penuh <i class="fas fa-up-right-from-square"></i>
+                    <h4 class="font-semibold text-sm sm:text-base mb-2 sm:mb-3">Fitur di Template Ini</h4>
+                    <ul id="modal-features" class="space-y-2 sm:space-y-3 text-xs sm:text-sm text-gray-300 mb-4 sm:mb-8"></ul>
+                    <div class="grid gap-2 sm:gap-3 grid-cols-1 sm:grid-cols-2">
+                        <a id="modal-demo" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 rounded-lg sm:rounded-xl border border-white/10 bg-white/5 px-4 sm:px-6 py-2.5 sm:py-3 font-semibold sm:font-bold text-xs sm:text-sm text-white hover:bg-white/10 transition-colors">
+                            Demo <span class="hidden sm:inline">Penuh</span> <i class="fas fa-up-right-from-square text-xs"></i>
                         </a>
-                        <a id="modal-order" href="#order-data" class="inline-flex items-center justify-center gap-2 rounded-xl bg-gold-500 px-6 py-3 font-bold text-dark-900 hover:bg-gold-400 transition-colors">
-                            Isi Data <i class="fas fa-pen-to-square"></i>
+                        <a id="modal-order" href="#order-data" class="inline-flex items-center justify-center gap-2 rounded-lg sm:rounded-xl bg-gold-500 px-4 sm:px-6 py-2.5 sm:py-3 font-semibold sm:font-bold text-xs sm:text-sm text-dark-900 hover:bg-gold-400 transition-colors">
+                            Isi Data <i class="fas fa-pen-to-square text-xs"></i>
                         </a>
                     </div>
                 </div>
@@ -1271,10 +1304,6 @@
 
     <!-- Floating Buttons -->
     <div class="fixed bottom-6 right-6 z-50 flex flex-col gap-3">
-        <!-- Back to top -->
-        <button id="back-to-top" class="w-12 h-12 rounded-full glass-panel flex items-center justify-center text-white hover:bg-white/10 transition-all opacity-0 pointer-events-none transform translate-y-4" aria-label="Kembali ke atas" title="Kembali ke atas">
-            <i class="fas fa-arrow-up"></i>
-        </button>
         <!-- Background Music Toggle -->
         <button id="music-toggle" class="w-12 h-12 rounded-full glass-panel flex items-center justify-center text-white hover:bg-white/10 transition-all shadow-[0_0_15px_rgba(255,255,255,0.1)]" aria-label="Putar musik latar" aria-pressed="false" title="Putar musik latar">
             <i class="fas fa-music text-sm"></i>
@@ -1511,14 +1540,14 @@
 
                 return `
                 <article class="glass-panel rounded-2xl overflow-hidden card-hover reveal ${delayClass} group relative">
-                    <div class="relative aspect-[3/4] overflow-hidden">
+                    <div class="relative aspect-[4/5] sm:aspect-[3/4] overflow-hidden">
                         <img src="${item.img}" alt="Contoh tampilan template ${escapeHTML(item.name)}" class="template-card-image w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-90 group-hover:opacity-100">
                         ${getTemplateBadge(item)}
                     </div>
-                    <div class="p-6 border-t border-white/5">
-                        <h4 class="font-serif text-xl font-bold mb-2 group-hover:text-gold-400 transition-colors">${item.name}</h4>
+                    <div class="p-4 sm:p-6 border-t border-white/5">
+                        <h4 class="font-serif text-lg sm:text-xl font-bold mb-2 group-hover:text-gold-400 transition-colors">${item.name}</h4>
                         <p class="text-gray-400 text-sm mb-4">${item.desc}</p>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+                        <div class="grid grid-cols-1 gap-2 sm:grid-cols-2 sm:gap-3 mb-3">
                             <button type="button" class="preview-btn inline-flex items-center justify-center rounded-xl bg-white/10 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-white/20" data-template-index="${templateIndex}">
                                 <i class="fas fa-eye mr-2"></i>Quick View
                             </button>
@@ -1725,7 +1754,7 @@
                 <iframe
                     title="Quick View ${escapeHTML(item.name)}"
                     src="demo.html?template=${encodeURIComponent(item.name)}"
-                    class="block h-[78vh] min-h-[620px] w-full rounded-2xl border-0 bg-black"
+                    class="block w-full h-full min-h-0 rounded-2xl border-0 bg-black"
                     loading="lazy"
                 ></iframe>
             `;
@@ -1819,7 +1848,7 @@
                 <iframe
                     title="Quick View ${escapeHTML(item.name)}"
                     src="demo.html?template=${encodeURIComponent(item.name)}"
-                    class="block h-[78vh] min-h-[620px] w-full rounded-2xl border-0 bg-black"
+                    class="block w-full h-full min-h-0 rounded-2xl border-0 bg-black"
                     loading="lazy"
                 ></iframe>
             `;
@@ -2224,9 +2253,8 @@
         window.addEventListener("scroll", reveal);
         reveal(); // Trigger on load
 
-        // 5. Navbar Sticky & Blur Effect on Scroll + Back to Top Button
+        // 5. Navbar Sticky & Blur Effect on Scroll
         const navbar = document.getElementById('navbar');
-        const backToTop = document.getElementById('back-to-top');
         
         window.addEventListener('scroll', () => {
             if (window.scrollY > 50) {
@@ -2236,19 +2264,6 @@
                 navbar.classList.remove('shadow-lg', 'bg-dark-900/90');
                 navbar.classList.add('bg-dark-900/70');
             }
-
-            // Back to top logic
-            if (window.scrollY > 500) {
-                backToTop.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
-                backToTop.classList.add('opacity-100', 'translate-y-0');
-            } else {
-                backToTop.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
-                backToTop.classList.remove('opacity-100', 'translate-y-0');
-            }
-        });
-
-        backToTop.addEventListener('click', () => {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
         });
 
         // 6. Mobile Menu Toggle
