@@ -1,0 +1,13 @@
+{
+    "gitlens.changes.locations": [
+        "line",
+        "overview",
+        "gutter"
+    ],
+    "gitlens.changes.toggleMode": "window",
+    "gitlens.heatmap.locations": [
+        "gutter",
+        "overview",
+        "line"
+    ]
+}
